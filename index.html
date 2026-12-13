@@ -268,10 +268,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 
 
+<!-- BLOCKY NOW PLAYING: paste this whole block right above </body> (replaces the old BLOCKY block) -->
 <style>
 .wrow{display:flex;align-items:flex-start;gap:12px}
 .wrow .wbox{flex:0 1 270px;min-width:220px;margin:18px 0 4px}
-#blocky{flex:1;min-width:0;text-align:center}
+#blocky{flex:1;min-width:0;max-width:250px;text-align:center}
 .np-say{position:relative;background:#fff;color:#141E4C;border:2px dashed #6A6F85;border-radius:16px;outline:5px solid #fff;margin:5px 9px 18px 5px;padding:6px 3px;box-shadow:4px 5px 0 5px #B8704F;font-family:var(--game)}
 .np-say::after{content:"";position:absolute;top:calc(100% + 5px);right:24%;border-top:14px solid #fff;border-left:16px solid transparent}
 .np-say p{margin:0;font-size:1.2rem;line-height:1.6;overflow:hidden;white-space:nowrap}
