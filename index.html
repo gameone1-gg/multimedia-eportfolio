@@ -268,28 +268,24 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 
 
-<!-- BLOCKY NOW PLAYING: paste this whole block right above </body> (replaces the old BLOCKY block) -->
+
 <style>
 .wrow{display:flex;align-items:flex-start;gap:12px}
 .wrow .wbox{flex:0 1 270px;min-width:220px;margin:18px 0 4px}
 #blocky{flex:1;min-width:0;max-width:250px;text-align:center}
-.np-say{position:relative;background:#fff;color:#141E4C;border:2px dashed #6A6F85;border-radius:16px;outline:5px solid #fff;margin:5px 9px 18px 5px;padding:6px 3px;box-shadow:4px 5px 0 5px #B8704F;font-family:var(--game)}
+.np-say{position:relative;background:#fff;color:#141E4C;border:2px dashed #6A6F85;border-radius:16px;outline:5px solid #fff;margin:5px 9px 14px 5px;padding:6px 3px;box-shadow:4px 5px 0 5px #B8704F;font-family:var(--game)}
 .np-say::after{content:"";position:absolute;top:calc(100% + 5px);right:24%;border-top:14px solid #fff;border-left:16px solid transparent}
 .np-say p{margin:0;font-size:1.2rem;line-height:1.6;overflow:hidden;white-space:nowrap}
 .np-say p span{display:inline-block;animation:scroll 9s linear infinite}
 .np-say p b{display:inline-block;padding-right:2em}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.np-say p{white-space:normal}.np-say p span{animation:none}.np-say p b+b{display:none}}
-#blocky svg{display:block;width:80px;height:auto;margin:0 auto}
-.pnl .np-pl{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 auto;padding:0;border:3px solid #F3EEE7;border-radius:50%;background:#8A8D93}
-.pnl a.np-pl:hover{transform:scale(1.1)}
+#blocky svg{display:block;width:80px;height:auto;margin:0 auto;position:relative}
 .wrow #spin{padding:0;font-size:1.2rem}
-.pnl .np-pl i{margin-left:4px;border:9px solid transparent;border-right:0;border-left:15px solid #F3EEE7}
 #blocky small{display:block;font-size:.8rem;line-height:1.5;color:#AEB9DA}
 </style>
 <div id="blocky">
 <div class="np-say"><p><span><b>Now playing: BODYGUARD - Beyoncé</b><b aria-hidden="true">Now playing: BODYGUARD - Beyoncé</b></span></p></div>
-<a class="np-pl" href="https://open.spotify.com/search/BODYGUARD%20Beyonc%C3%A9" target="_blank" rel="noopener" aria-label="Play BODYGUARD on Spotify"><i></i></a>
 <svg viewBox="80 0 250 412" role="img" aria-label="Blocky 3D avatar wearing the red jacket over a striped tee with black trousers">
 <path d="M165 20h80v76h-80z" fill="#dc9a73"/><path d="M165 20l14-12h80l-14 12z" fill="#8e644d"/><path d="M245 20l14-12v76l-14 12z" fill="#a97254"/>
 <path d="M140 95h130v140H140z" fill="#f4f2ee"/><path d="M140 115h130M140 138h130M140 161h130M140 184h130M140 207h130" stroke="#15171c" stroke-width="5"/>
@@ -311,6 +307,7 @@ document.addEventListener("DOMContentLoaded",function(){
   row.append(box,card);
 });
 </script>
+
 
 
 </body></html>
