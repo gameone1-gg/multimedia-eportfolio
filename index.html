@@ -186,4 +186,61 @@ function show(){
 }
 addEventListener("hashchange",show);show();
 </script>
+<!-- LEON ADD-ON: paste this whole block right above </body> -->
+<style>
+.hud{cursor:pointer}
+#stats{width:min(92vw,520px);padding:14px;border:3px solid #2457E6;border-radius:12px;background:#0A0A0A;color:#fff;font-family:var(--game)}
+#stats::backdrop{background:rgba(0,0,0,.75)}
+#stats h2{background:#E5332A;padding:6px 12px;margin-bottom:10px;font-size:1.8rem}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sg div{aspect-ratio:4/3;display:grid;place-content:center;text-align:center;background:#1C1C1C;border-radius:6px;color:#777;line-height:1.6}
+.sg div.open{background:#2457E6;color:#fff}
+.sg b{display:block;font-size:1.6rem}
+#stats button{display:block;width:100%;margin-top:12px;padding:8px;border:0;border-radius:8px;background:#E5332A;color:#fff;font:1.4rem var(--game);cursor:pointer}
+.wbox{position:relative;width:min(100%,320px);aspect-ratio:1;margin:18px auto 4px}
+.wbox::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:24px solid #fff}
+#wheel{position:absolute;inset:0;border-radius:50%;border:8px solid #2B2B2B;outline:2px solid #fff;background:conic-gradient(#E5332A 0 120deg,#2457E6 0 240deg,#000 0);transition:transform 3s cubic-bezier(.15,.7,.1,1)}
+#wheel span{position:absolute;left:50%;top:50%;width:100px;margin:-14px 0 0 -50px;text-align:center;color:#fff;line-height:28px;transform:rotate(var(--a)) translateY(-105px) rotate(calc(var(--a) * -1))}
+#spin{position:absolute;z-index:1;inset:31%;border-radius:50%;border:9px solid #2B2B2B;background:#E5332A;color:#fff;font:2rem var(--game);cursor:pointer}
+@media(max-width:420px){#wheel span{transform:rotate(var(--a)) translateY(-80px) rotate(calc(var(--a) * -1))}}
+</style>
+
+<dialog id="stats" aria-label="Leon's stats">
+<h2>Your stats</h2>
+<div class="sg"></div>
+<button type="button">Close</button>
+</dialog>
+
+<script>
+function leonAddon(){
+  var hud=document.querySelector(".hud"),pages=document.querySelector("#v-home .pnl");
+  if(!hud||!pages){document.body.insertAdjacentHTML("afterbegin","<p>Paste this add-on inside your ePortfolio file. It does not run by itself.</p>");return}
+  var snd=function(){if(typeof click==="function")click()};
+  var dlg=document.getElementById("stats"),grid=dlg.querySelector(".sg");
+  ["Level","Rank","KR","Score","Kills","Deaths","KDR","Wins","Time played"].forEach(function(n,i){
+    grid.insertAdjacentHTML("beforeend",i?"<div>"+n+"<b>🔒</b></div>":'<div class="open">'+n+"<b>18</b></div>");
+  });
+  hud.tabIndex=0;hud.setAttribute("role","button");
+  function open(){snd();dlg.showModal()}
+  hud.onclick=open;
+  hud.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+  dlg.querySelector("button").onclick=function(){dlg.close()};
+  dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+
+  pages.insertAdjacentHTML("afterend",
+    '<div class="pnl"><h2>Spin the wheel?</h2><div class="wbox"><div id="wheel">'+
+    '<span style="--a:60deg">Home</span><span style="--a:180deg">About Me</span><span style="--a:300deg">Works</span>'+
+    '</div><button type="button" id="spin">SPIN</button></div></div>');
+  var wheel=document.getElementById("wheel"),btn=document.getElementById("spin"),rot=0;
+  btn.onclick=function(){
+    var i=Math.floor(Math.random()*3),target=360-(i*120+60);
+    rot+=1800+((target-rot%360)+360)%360;
+    btn.disabled=true;snd();
+    wheel.style.transform="rotate("+rot+"deg)";
+    setTimeout(function(){btn.disabled=false;snd();location.hash=["home","about","works"][i]},3400);
+  };
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",leonAddon);else leonAddon();
+</script>
+
 </body></html>
