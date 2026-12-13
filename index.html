@@ -203,10 +203,27 @@ addEventListener("hashchange",show);show();
 #wheel span{position:absolute;left:50%;top:50%;width:100px;margin:-14px 0 0 -50px;text-align:center;color:#fff;line-height:28px;transform:rotate(var(--a)) translateY(-105px) rotate(calc(var(--a) * -1))}
 #spin{position:absolute;z-index:1;inset:31%;border-radius:50%;border:9px solid #2B2B2B;background:#E5332A;color:#fff;font:2rem var(--game);cursor:pointer}
 @media(max-width:420px){#wheel span{transform:rotate(var(--a)) translateY(-80px) rotate(calc(var(--a) * -1))}}
+
+#stats{background:#353535;border-color:#111}
+#stats h2{background:#505050;border:3px solid #858585;text-transform:none}
+.pf{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.pf img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #999}
+.pf p{flex:1;margin:0;padding:4px 10px;background:#222;border-radius:6px;color:#aaa}
+.pf span{display:flex;justify-content:space-between}
+.pf b{color:#ddd}
+.bar{height:26px;background:#151515;padding:4px;margin-bottom:8px}
+.bar i{display:block;width:70%;height:100%;background:linear-gradient(90deg,#EE7230,#F2C14E)}
+.sg{gap:5px}
+.sg div,.sg div.open{aspect-ratio:auto;padding:6px;background:#222;color:#fff;font-size:.9rem}
+.sg b{font-size:1.1rem;color:#999}
 </style>
 
 <dialog id="stats" aria-label="Leon's stats">
-<h2>Your stats</h2>
+  
+<div class="pf"><img src="portrait.jpg" alt="Leon"><p><span>Name<b>Leon</b></span><span>Clan<b>🔒</b></span><span>Level<b>18</b></span></p></div>
+<h2>Your Stats</h2>
+<div class="bar"><i></i></div>
+
 <div class="sg"></div>
 <button type="button">Close</button>
 </dialog>
@@ -217,7 +234,7 @@ function leonAddon(){
   if(!hud||!pages){document.body.insertAdjacentHTML("afterbegin","<p>Paste this add-on inside your ePortfolio file. It does not run by itself.</p>");return}
   var snd=function(){if(typeof click==="function")click()};
   var dlg=document.getElementById("stats"),grid=dlg.querySelector(".sg");
-  ["Level","Rank","KR","Score","Kills","Deaths","KDR","Wins","Time played"].forEach(function(n,i){
+  ["LVL","Rank","World Rank","SPK","Kills","Deaths","Wins","Losses","Assists"].forEach(function(n,i){
     grid.insertAdjacentHTML("beforeend",i?"<div>"+n+"<b>🔒</b></div>":'<div class="open">'+n+"<b>18</b></div>");
   });
   hud.tabIndex=0;hud.setAttribute("role","button");
