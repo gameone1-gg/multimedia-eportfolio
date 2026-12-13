@@ -265,4 +265,43 @@ function leonAddon(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",leonAddon);else leonAddon();
 </script>
 
+  <!-- BLOCKY HOME SCREEN: paste this whole block right above </body> -->
+<style>
+#blocky{position:relative;width:calc(100% - 32px);max-width:1000px;margin:80px auto 8px;padding:32px 16px 16px;text-align:center;background:linear-gradient(#7D8A9C,#2A2D33);border:3px solid #2A3A78;border-radius:14px}
+#blocky .say{position:relative;max-width:640px;margin:0 auto 34px;background:#fff;color:#141E4C;border-radius:36px;padding:10px;box-shadow:7px 8px 0 #B8704F;transform:rotate(-2deg);font-family:var(--game)}
+#blocky .say div{border:2px dashed #6A6F85;border-radius:28px;padding:16px 14px}
+#blocky .say::after{content:"";position:absolute;top:calc(100% - 1px);right:22%;border-top:26px solid #fff;border-left:30px solid transparent}
+#blocky p{margin:0;font-size:2rem;line-height:1.5}
+#blocky .say div{container-type:inline-size}
+#blocky p span{display:block;white-space:nowrap;font-size:min(2rem,6.5cqw)}
+#blocky p span{display:inline-block;white-space:nowrap}
+#blocky small{display:block;margin-top:8px;font-size:1.1rem;color:#6A6F85}
+#blocky svg{display:block;width:min(100%,380px);height:auto;margin:0 auto}
+</style>
+<div id="blocky">
+<div class="say"><div><p>Now playing:<span>BODYGUARD - Beyoncé</span></p><small>*im trying to find out how to connect to spotify</small></div></div>
+<svg viewBox="80 0 250 412" role="img" aria-label="Blocky 3D avatar wearing the red jacket over a striped tee with black trousers">
+<path d="M165 20h80v76h-80z" fill="#dc9a73"/><path d="M165 20l14-12h80l-14 12z" fill="#8e644d"/><path d="M245 20l14-12v76l-14 12z" fill="#a97254"/>
+<path d="M140 95h130v140H140z" fill="#f4f2ee"/><path d="M140 115h130M140 138h130M140 161h130M140 184h130M140 207h130" stroke="#15171c" stroke-width="5"/>
+<path d="M140 95h42v145h-42zM228 95h42v145h-42z" fill="#d9263a"/><path d="M270 95l18-12v145l-18 12z" fill="#8f1626"/><path d="M182 95v145M228 95v145" stroke="#ffffff" stroke-width="5"/><path d="M182 95v145M228 95v145" stroke="#8b93a7" stroke-width="3" stroke-dasharray="2 4"/><path d="M170 95q-12 35-5 78M240 95q12 35 5 78" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="8 3"/><path d="M165 170v14M245 170v14" stroke="#ffffff" stroke-width="7"/><path d="M140 236h42M228 236h42M92 221h48M270 221h48M140 95l30 14M270 95l-30 14" stroke="#ffffff" stroke-width="4"/>
+<path d="M92 95h48v130H92zM270 95h48v130h-48z" fill="#c42134"/><path d="M92 95l12-12h36v12zM270 95V83h36l12 12z" fill="#ec4a5c"/>
+<path d="M92 150h48v18H92zM270 150h48v18h-48z" fill="#111318"/>
+<path d="M92 225h48v32H92zM270 225h48v32h-48z" fill="#dc9a73"/>
+<path d="M145 240h58v165h-58zM207 240h58v165h-58z" fill="#1d1f24"/><path d="M140 83h30v12h70V83h30v18H140z" fill="#d9263a"/><path d="M170 95h70" stroke="#ffffff" stroke-width="4"/>
+</svg>
+</div>
+<script>
+document.getElementById("v-home").prepend(document.getElementById("blocky"));
+(function(){
+  var line=document.querySelector("#blocky p"),text=line.firstChild;
+  function fit(){
+    if(!line.clientWidth)return;
+    line.style.fontSize="2rem";
+    line.style.fontSize=Math.min(2,1.96*line.clientWidth/text.offsetWidth)+"rem";
+  }
+  new ResizeObserver(fit).observe(line);
+  document.fonts.ready.then(fit);
+})();
+</script>
+
 </body></html>
